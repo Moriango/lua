@@ -56,8 +56,8 @@ map("n", "G", "Gzz", { desc = "Moves the cursor to the bottom of the page and ce
 map("n", "gg", "ggzz", { desc = "Moves the cursor to the top of the page and centers the screen", noremap = true, silent=true })
 
 -- Window and buffer shortcuts: create, close, rotate, and switch split windows or buffers.
-map("n", "vs", ":split<Return>", { desc = "Splits tab Horizontally", noremap = true, silent=true })
-map("n", "hs", ":vsplit<CR>", { desc = "Splits tab Vertically", noremap = true, silent=true })
+map("n", "hs", ":split<Return>", { desc = "Splits tab Horizontally", noremap = true, silent=true })
+map("n", "vs", ":vsplit<CR>", { desc = "Splits tab Vertically", noremap = true, silent=true })
 map("n", "<leader>x", "<C-w>c", { desc =  "Closes the current split window", noremap=true, silent=true})
 map("n", "<leader>q", ":CloseBufferKeepSplit<CR>", { noremap=true, silent=true})
 map("n", ",", "<cmd>RotateSplitScreens<CR>", { noremap = true, silent = true, desc = "Rotate all split screens" })
@@ -302,9 +302,11 @@ _G.quickfix_or_diagnostic_jump = function(direction)
     return
   end
 
+    ---@diagnostic disable-next-line: param-type-mismatch
   local ok = pcall(vim.cmd, direction == "next" and "lnext" or "lprev")
   if not ok then
     local fallback = direction == "next" and "lfirst" or "llast"
+    ---@diagnostic disable-next-line: param-type-mismatch
     local fallback_ok = pcall(vim.cmd, fallback)
     if not fallback_ok then
       vim.cmd("lclose")

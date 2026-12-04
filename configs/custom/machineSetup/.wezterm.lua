@@ -40,7 +40,7 @@ end
 config.automatically_reload_config = true
 
 config.font_dirs = { wezterm.config_dir .. '/fonts' }
-config.font = wezterm.font('JetBrainsMono Nerd Font')
+config.font = wezterm.font("UbuntuMono Nerd Font")
 
 config.leader = { key = 'w', mods = 'CTRL' }
 

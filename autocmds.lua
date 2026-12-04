@@ -10,6 +10,10 @@ vim.api.nvim_create_user_command("OldFilesNormal", function()
   open_telescope_in_normal "Telescope oldfiles"
 end, { desc = "Open Telescope oldfiles in normal mode" })
 
+vim.api.nvim_create_user_command("ChangeFontFamily", function(opts)
+  require("configs.custom.wezterm_font").select(opts.bang)
+end, { bang = true, desc = "Select and save the WezTerm font family (! refreshes the list)" })
+
 local function remove_compile_helper_files_from_oldfiles()
   vim.v.oldfiles = vim.tbl_filter(function(path)
     local filename = vim.fn.fnamemodify(path, ":t")
@@ -364,6 +368,7 @@ vim.api.nvim_create_user_command("ToggleLSP", function()
     cmp.setup.buffer { enabled = true }
     print("LSP and Autocompletions Enabled")
   end
+  vim.cmd("redrawstatus")
 end, { desc = "Toggle LSP on and off" })
 
 -- LSP symbol navigation: jump directly to functions, classes, or any symbol.

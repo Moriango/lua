@@ -46,7 +46,7 @@ return {
       mouse_delay = 500,
     })
 
-    local mouse_hover_enabled = vim.g.mouse_hover_enabled ~= false
+    local mouse_hover_enabled = vim.g.mouse_hover_enabled == true
     vim.g.mouse_hover_enabled = mouse_hover_enabled
     vim.o.mousemoveevent = mouse_hover_enabled
     vim.keymap.set("n", "<MouseMove>", function()
@@ -56,7 +56,7 @@ return {
     end, { desc = "hover.nvim (mouse)" })
 
     -- :MouseHover [on|off|toggle]
-    vim.api.nvim_create_user_command("MouseHover", function(opts)
+    vim.api.nvim_create_user_command("ToggleMouseHover", function(opts)
       local arg = opts.args
       if arg == "on" then
         mouse_hover_enabled = true
